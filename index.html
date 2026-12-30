@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Caro, ¿te invito a una cita?</title>
+  <meta name="theme-color" content="#c2005c">
+  <link rel="icon" type="image/svg+xml" href="assets/heart-svgrepo-com.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+
+  <header class="top">
+    <a class="brand" href="./" aria-label="Te invito a una cita, inicio">
+      <img src="assets/love-letter-valentines-day-svgrepo-com.svg" alt="" width="28" height="28">
+      Te invito a una cita
+    </a>
+  </header>
+
+  <main id="main">
+    <form class="card" id="cita" novalidate>
+
+      <div class="progress" id="progress" hidden>
+        <p class="progress-label" id="progress-label" aria-live="polite">Paso 1 de 3</p>
+        <div class="progress-track" aria-hidden="true"><div class="progress-bar" id="progress-bar"></div></div>
+      </div>
+
+      <!-- 0 · Pregunta (hero) -->
+      <section class="step" data-step="home">
+        <div class="media" style="--w:200px;--ratio:416/360"><img src="assets/bubbline.webp" alt="" width="416" height="360"></div>
+        <h1 tabindex="-1">Caro, ¿te invito a una cita?</h1>
+        <p class="lead">Tú eliges el día, la hora y el plan. Son 3 pasos y menos de un minuto.</p>
+        <div class="actions">
+          <button class="btn btn-primary" type="button" data-go="when">Sí, quiero una cita 😍</button>
+          <button class="btn btn-ghost" type="button" data-go="no">No, gracias 😭</button>
+        </div>
+      </section>
+
+      <!-- Rechazo (mismo flujo, sin cambiar de página) -->
+      <section class="step" data-step="no" hidden>
+        <div class="media" style="--w:200px;--ratio:320/292"><img src="assets/gato_llorando.webp" alt="Gatito llorando" width="320" height="292" loading="lazy"></div>
+        <h2 tabindex="-1">Auch! 💔</h2>
+        <p class="lead">¿Lo piensas otra vez? Prometo que será una cita bonita.</p>
+        <div class="actions">
+          <button class="btn btn-primary" type="button" data-go="when">Ok, sí quiero</button>
+          <button class="btn btn-ghost" type="button" data-go="home">Volver</button>
+        </div>
+      </section>
+      
+
+      <!-- 1 · Fecha y hora -->
+      <section class="step" data-step="when" data-n="1" hidden>
+        <div class="media" style="--w:120px;--ratio:566/640"><img src="assets/cat-changing-the-time.webp" alt="" width="283" height="320" loading="lazy"></div>
+        <h2 tabindex="-1">¿Cuándo nos vemos?</h2>
+        <div class="fields">
+          <div>
+            <label class="field-label" for="fecha">Día</label>
+            <input type="date" id="fecha" name="fecha" required aria-describedby="err-fecha">
+            <p class="error" id="err-fecha" role="alert" hidden></p>
+          </div>
+          <fieldset>
+            <legend>Hora</legend>
+            <div class="choices slots" id="slots"></div>
+            <p class="error" id="err-hora" role="alert" hidden></p>
+          </fieldset>
+        </div>
+        <div class="actions">
+          <button class="btn btn-ghost" type="button" data-go="home">Atrás</button>
+          <button class="btn btn-primary" type="button" data-next="what">Elegir plan</button>
+        </div>
+      </section>
+
+      <!-- 2 · Plan -->
+      <section class="step" data-step="what" data-n="2" hidden>
+        <div class="media" style="--w:120px;--ratio:1"><img src="assets/scuba-cat.webp" alt="" width="240" height="240" loading="lazy"></div>
+        <h2 tabindex="-1">¿Qué quieres que hagamos?</h2>
+        <p class="hint">Eso sí: los celulares no están permitidos 😉</p>
+        <fieldset>
+          <legend class="sr-only" style="position:absolute;left:-9999px">Plan para la cita</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="actividad" value="Noche de baile, solo las dos"><span><b aria-hidden="true">💃</b> Noche de baile, solo las dos</span></label>
+            <label class="choice"><input type="radio" name="actividad" value="Picnic en el parque"><span><b aria-hidden="true">🧺</b> Picnic en el parque</span></label>
+            <label class="choice"><input type="radio" name="actividad" value="Cena en un restaurante"><span><b aria-hidden="true">🍝</b> Cena en un restaurante</span></label>
+            <label class="choice"><input type="radio" name="actividad" value="Tarde de pinturas"><span><b aria-hidden="true">🎨</b> Tarde de pinturas</span></label>
+          </div>
+          <p class="error" id="err-actividad" role="alert" hidden></p>
+        </fieldset>
+        <div class="actions">
+          <button class="btn btn-ghost" type="button" data-go="when">Atrás</button>
+          <button class="btn btn-primary" type="button" data-next="sum">Ver resumen</button>
+        </div>
+      </section>
+
+      <!-- 3 · Resumen -->
+      <section class="step" data-step="sum" data-n="3" hidden>
+        <h2 tabindex="-1">Así quedó nuestra cita</h2>
+        <dl class="summary">
+          <div><dt>Día</dt><dd id="r-fecha"></dd></div>
+          <div><dt>Hora</dt><dd id="r-hora"></dd></div>
+          <div><dt>Plan</dt><dd id="r-actividad"></dd></div>
+        </dl>
+        <div class="actions">
+          <button class="btn btn-ghost" type="button" data-go="when">Cambiar algo</button>
+          <button class="btn btn-primary" type="button" id="confirmar">Confirmar y descargar PDF 💕</button>
+        </div>
+      </section>
+
+      <!-- 4 · Confirmada -->
+      <section class="step" data-step="done" hidden>
+        <div class="media" style="--w:200px;--ratio:416/360"><img src="assets/bubbline.webp" alt="" width="416" height="360" loading="lazy"></div>
+        <h2 tabindex="-1">¡Cita confirmada! 🎉</h2>
+        <p class="lead">Se descargó tu PDF. Guárdalo en tu celular: es tu entrada a nuestra cita.</p>
+        <p class="hint" id="done-hint">Guárdala en tu calendario y avísale a GiN que dijiste que sí.</p>
+        <div class="actions">
+          <a class="btn btn-primary" id="gcal" target="_blank" rel="noopener">Guardar en Google Calendar</a>
+          <a class="btn btn-primary" id="whatsapp" target="_blank" rel="noopener">Avisar a GiN por WhatsApp</a>
+        </div>
+        <div class="actions">
+          <button class="btn btn-ghost" type="button" id="descargar">Descargar PDF de nuevo</button>
+          <button class="btn btn-ghost" type="button" id="compartir" hidden>Enviar PDF a GiN</button>
+          <button class="btn btn-ghost" type="button" data-go="home">Agendar otra</button>
+        </div>
+      </section>
+    </form>
+  </main>
+
+  <footer>Con todo mi amor… GiN ❤</footer>
+
+  <script>
+    const $ = (s, r = document) => r.querySelector(s);
+    const steps = [...document.querySelectorAll('.step')];
+    const form = $('#cita');
+
+    // Horarios sugeridos (radio chips: un toque en móvil)
+    $('#slots').innerHTML = ['11:00', '15:00', '17:00', '19:00', '20:30'].map(h =>
+      `<label class="choice"><input type="radio" name="hora" value="${h}"><span>${h}</span></label>`).join('');
+
+    // No permite fechas pasadas
+    const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+    $('#fecha').min = d.toISOString().slice(0, 10);
+
+    // Skeleton → imagen cargada
+    document.querySelectorAll('.media img').forEach(img => {
+      const done = () => img.parentElement.classList.add('is-loaded');
+      img.complete ? done() : img.addEventListener('load', done);
+    });
+
+    function show(name) {
+      steps.forEach(s => s.hidden = s.dataset.step !== name);
+      const cur = $(`[data-step="${name}"]`), n = cur.dataset.n;
+      $('#progress').hidden = !n;
+      if (n) {
+        $('#progress-label').textContent = `Paso ${n} de 3`;
+        $('#progress-bar').style.width = (n / 3 * 100) + '%';
+      }
+      const h = $('h1, h2', cur); h.focus({ preventScroll: true });
+      window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }
+
+    function fail(id, msg) { const e = $('#' + id); e.textContent = msg; e.hidden = false; return false; }
+    function clear() { document.querySelectorAll('.error').forEach(e => e.hidden = true); }
+
+    function valid(step) {
+      clear();
+      if (step === 'when') {
+        const f = $('#fecha');
+        let ok = true;
+        if (!f.value || f.value < f.min) { ok = fail('err-fecha', 'Elige un día desde hoy en adelante.'); f.focus(); }
+        if (!form.hora.value) { ok = fail('err-hora', 'Elige una hora para continuar.') && ok; }
+        return ok;
+      }
+      if (step === 'what' && !form.actividad.value) return fail('err-actividad', 'Elige un plan para continuar.');
+      return true;
+    }
+
+    function summarize() {
+      const [y, m, day] = form.fecha.value.split('-');
+      const txt = new Date(y, m - 1, day).toLocaleDateString('es', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      $('#r-fecha').textContent = txt.charAt(0).toUpperCase() + txt.slice(1);
+      $('#r-hora').textContent = new Date(2000, 0, 1, ...form.hora.value.split(':')).toLocaleTimeString('es', { hour: 'numeric', minute: '2-digit', hour12: true });
+      $('#r-actividad').textContent = form.actividad.value;
+    }
+
+    form.addEventListener('click', e => {
+      const go = e.target.closest('[data-go]'), next = e.target.closest('[data-next]');
+      if (go) show(go.dataset.go);
+      if (next) {
+        const current = next.closest('.step').dataset.step;
+        if (!valid(current)) return;
+        if (next.dataset.next === 'sum') summarize();
+        show(next.dataset.next);
+      }
+    });
+
+    // ===== PDF sin librerías (Helvetica estándar, solo texto Latin-1) =====
+    // PDF-START
+    function buildPdf({ fecha, hora, plan }) {
+      const W = 420, H = 595;
+      const clean = t => t.replace(/[^\x20-\xFF]/g, '?').replace(/[\\()]/g, '\\$&');
+      const rgb = { brand: '0.761 0 0.361', ink: '0 0.165 0.196', soft: '0.263 0.353 0.373', tint: '1 0.89 0.925', bg: '1 0.961 0.969', white: '1 1 1' };
+      const text = (f, size, x, y, col, str) => `BT /${f} ${size} Tf ${rgb[col]} rg ${x} ${y} Td (${clean(str)}) Tj ET\n`;
+      const rect = (x, y, w, h, col) => `${rgb[col]} rg ${x} ${y} ${w} ${h} re f\n`;
+      const heart = (cx, cy, k, col) => `${rgb[col]} rg ${cx} ${cy - k} m ` +
+        `${cx - 1.3 * k} ${cy - 0.1 * k} ${cx - 0.9 * k} ${cy + 1.0 * k} ${cx} ${cy + 0.45 * k} c ` +
+        `${cx + 0.9 * k} ${cy + 1.0 * k} ${cx + 1.3 * k} ${cy - 0.1 * k} ${cx} ${cy - k} c f\n`;
+
+      let c = rect(0, 0, W, H, 'bg') + rect(0, 430, W, 165, 'brand');
+      c += heart(W - 70, 520, 26, 'white');
+      c += text('F2', 30, 36, 515, 'white', '¡Tenemos una cita!');
+      c += text('F1', 13, 36, 485, 'white', 'Caro y GiN');
+      c += rect(30, 150, 360, 250, 'white');
+      [['DÍA', fecha, 340], ['HORA', hora, 262], ['PLAN', plan, 184]].forEach(([l, v, y]) => {
+        c += rect(48, y - 14, 324, 60, 'tint');
+        c += text('F1', 10, 62, y + 26, 'soft', l);
+        c += text('F2', 16, 62, y + 4, 'ink', v);
+      });
+      c += text('F1', 11, 36, 112, 'soft', 'Los celulares no están permitidos ;)');
+      c += text('F2', 12, 36, 60, 'brand', 'Con todo mi amor... GiN');
+
+      const objs = [
+        '<< /Type /Catalog /Pages 2 0 R >>',
+        '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+        `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>`,
+        `<< /Length ${c.length} >>\nstream\n${c}endstream`,
+        '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',
+        '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'
+      ];
+      let out = '%PDF-1.4\n', offs = [];
+      objs.forEach((o, i) => { offs.push(out.length); out += `${i + 1} 0 obj\n${o}\nendobj\n`; });
+      const xref = out.length;
+      out += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n` + offs.map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('');
+      out += `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`;
+      return new Uint8Array([...out].map(ch => ch.charCodeAt(0) & 255));
+    }
+    // PDF-END
+
+    // ===== Google Calendar y WhatsApp =====
+    // Número de GiN con código de país, solo dígitos (ej. '593991234567').
+    // Vacío: WhatsApp se abre y ella elige a quién enviarlo.
+    const WHATSAPP_GIN = '';
+    const DURACION_HORAS = 2;
+
+    function calendarUrl() {
+      const [y, m, day] = form.fecha.value.split('-').map(Number);
+      const [h, min] = form.hora.value.split(':').map(Number);
+      const p = n => String(n).padStart(2, '0');
+      const stamp = t => `${t.getFullYear()}${p(t.getMonth() + 1)}${p(t.getDate())}T${p(t.getHours())}${p(t.getMinutes())}00`;
+      const q = new URLSearchParams({
+        action: 'TEMPLATE',
+        text: 'Cita con GiN 💕',
+        dates: `${stamp(new Date(y, m - 1, day, h, min))}/${stamp(new Date(y, m - 1, day, h + DURACION_HORAS, min))}`,
+        details: `Plan: ${form.actividad.value}. Los celulares no están permitidos 😉`,
+        ctz: Intl.DateTimeFormat().resolvedOptions().timeZone
+      });
+      return 'https://calendar.google.com/calendar/render?' + q;
+    }
+
+    function whatsappUrl() {
+      const msg = [
+        '¡Sí quiero nuestra cita! 💕',
+        `📅 ${$('#r-fecha').textContent}`,
+        `🕒 ${$('#r-hora').textContent}`,
+        `✨ ${form.actividad.value}`
+      ].join('\n');
+      return `https://wa.me/${WHATSAPP_GIN}?text=${encodeURIComponent(msg)}`;
+    }
+
+    let pdfFile = null;
+    function download() {
+      const url = URL.createObjectURL(pdfFile);
+      const a = Object.assign(document.createElement('a'), { href: url, download: pdfFile.name });
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+    }
+
+    $('#confirmar').addEventListener('click', e => {
+      const b = e.currentTarget; b.setAttribute('aria-busy', 'true'); b.textContent = 'Creando tu PDF…';
+      const data = { fecha: $('#r-fecha').textContent, hora: $('#r-hora').textContent, plan: form.actividad.value };
+      pdfFile = new File([buildPdf(data)], `cita-${form.fecha.value}-${form.hora.value.replace(':', '')}.pdf`, { type: 'application/pdf' });
+      download();
+      $('#gcal').href = calendarUrl();
+      $('#whatsapp').href = whatsappUrl();
+      $('#compartir').hidden = !(navigator.canShare && navigator.canShare({ files: [pdfFile] }));
+      b.removeAttribute('aria-busy'); b.textContent = 'Confirmar y descargar PDF 💕';
+      show('done');
+    });
+    $('#descargar').addEventListener('click', download);
+    $('#compartir').addEventListener('click', () => navigator.share({ files: [pdfFile], title: 'Nuestra cita' }).catch(() => {}));
+    form.addEventListener('submit', e => e.preventDefault());
+  </script>
+</body>
+</html>
